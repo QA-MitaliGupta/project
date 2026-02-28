@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>Contact Us</title></head>
+<body>
+<h1>Contact Form</h1>
+<input id="name" placeholder="Name" />
+<input id="email" placeholder="Email" />
+<button onclick="submitForm()">Submit</button>
+<p id="result"></p>
+ 
+                <script>
+                    function submitForm() {
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    document.getElementById('result').innerText =
+                        name && email ? 'Submitted' : 'Fill all fields';
+                    }
+</script>
+</body>
+</html>
