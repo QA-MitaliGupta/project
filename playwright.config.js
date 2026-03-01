@@ -1,7 +1,7 @@
 
-const { defineConfig } = require('@playwright/test');
+import { defineConfig } from '@playwright/test';
  
-        module.exports = defineConfig({
+        export default defineConfig({
         testDir: './tests',
         retries: 1,
         timeout: 30_000,
