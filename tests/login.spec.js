@@ -1,10 +1,10 @@
 
-const { test, expect } = require('@playwright/test');
-const path = require('path');
-const fs = require('fs');
+import { test, expect } from '@playwright/test';
+import { join } from 'path';
+import fs from 'fs';
  
 test('custom login form - success scenario', async ({ page }) => {
-  const filePath = path.join(__dirname, '..', 'login.html');
+  const filePath = join(__dirname, '..', 'login.html');
   const fileUrl = 'file://' + filePath;
  
   await page.goto(fileUrl);
