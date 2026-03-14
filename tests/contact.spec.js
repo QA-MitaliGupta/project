@@ -1,10 +1,19 @@
 
-import { test, expect } from '@playwright/test';
+const { test, expect } = require('@playwright/test');
+            const path = require('path');
  
             test('Contact form submission', async ({ page }) => {
-                await page.goto('http://127.0.0.1:5500/html/contact.html');
-                await page.fill('#name', 'John');
-                await page.fill('#email', 'john@example.com');
-                await page.click('text=Submit');
-                await expect(page.locator('#result')).toHaveText('Submitted');
+ 
+            const filePath = path.resolve(__dirname, '../html/contact.html');
+            const fileUrl = 'file://' + filePath;
+ 
+            await page.goto(fileUrl);
+ 
+            await page.fill('#name', 'John');
+            await page.fill('#email', 'john@example.com');
+            await page.click('text=Submit');
+ 
+            const result = page.locator('#result');
+ 
+            await expect(result).toHaveText('Submitted');
             });

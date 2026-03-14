@@ -1,12 +1,14 @@
 
-import { test, expect } from '@playwright/test';
-import { join } from 'path';
-import fs from 'fs';
+const { test, expect } = require('@playwright/test');
+const path = require('path');
+const fs = require('fs');
  
 test('custom login form - success scenario', async ({ page }) => {
-  const filePath = join(__dirname, '..', 'login.html');
-  const fileUrl = 'file://' + filePath;
+  //const filePath = path.join(__dirname, '..', 'html/login.html');
+  //const fileUrl = 'file://' + filePath;
  
+  const filePath = path.resolve(__dirname, '../html/login.html');
+  const fileUrl = 'file://' + filePath;
   await page.goto(fileUrl);
  
   await page.fill('#username', 'admin');
@@ -16,5 +18,4 @@ test('custom login form - success scenario', async ({ page }) => {
   await expect(page.locator('#message')).toBeVisible();
   await expect(page.locator('#message')).toHaveText('Login successful!');
 });
- 
  

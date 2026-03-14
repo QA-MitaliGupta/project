@@ -1,27 +1,39 @@
 
 <!DOCTYPE html>
 <html>
-<head><title>Login</title></head>
-<body>
-<h1>Login</h1>
-<input id="username" />
-<input id="password" type="password" />
-<button type="button" onclick="login()">Login</button>
-<p id="message"></p>
-<script>
-                    function login() {
-                        const u = document.getElementById('username').value;
-                        const p = document.getElementById('password').value;
+<head>
+  <title>Login</title>
+</head>
  
-                        if (u === 'admin' && p === '1234') {
-                            document.getElementById('message').innerText = 'Login successful';
-                        } else {
-                            document.getElementById('message').innerText = 'Login failed';
-                        }
-                    }
+<body>
+ 
+<h1>Login Form</h1>
+ 
+<input id="username" placeholder="Username">
+<br><br>
+ 
+<input id="password" type="password" placeholder="Password">
+<br><br>
+ 
+<button onclick="login()">Login</button>
+ 
+<p id="message"></p>
+ 
+<script>
+function login() {
+ 
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+ 
+  if(username === "admin" && password === "password"){
+    document.getElementById("message").innerText = "Login successful!";
+  }
+  else{
+    document.getElementById("message").innerText = "Login failed";
+  }
+ 
+}
 </script>
  
-            </body>
+</body>
 </html>
- 
-       
